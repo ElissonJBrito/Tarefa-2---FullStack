@@ -1,7 +1,6 @@
 const carRepository = require('../repositories/carRepository');
 
-// Listar
-async function listCars(req, res) {
+async function fetchAllCars(req, res) {
     try {
         const cars = await carRepository.getAllCars();
         res.json(cars);
@@ -10,8 +9,7 @@ async function listCars(req, res) {
     }
 }
 
-// Buscar por id
-async function getCar(req, res) {
+async function fetchCarById(req, res) {
     try {
         const car = await carRepository.getCarById(req.params.id);
         if (!car) return res.status(404).json({ message: 'Carro não encontrado' });
@@ -21,8 +19,7 @@ async function getCar(req, res) {
     }
 }
 
-// Criar
-async function createCar(req, res) {
+async function addNewCar(req, res) {
     try {
         const car = await carRepository.createCar(req.body);
         res.status(201).json(car);
@@ -31,8 +28,7 @@ async function createCar(req, res) {
     }
 }
 
-// Atualizar
-async function updateCar(req, res) {
+async function modifyCar(req, res) {
     try {
         const car = await carRepository.updateCar(req.params.id, req.body);
         if (!car) return res.status(404).json({ message: 'Carro não encontrado' });
@@ -42,8 +38,7 @@ async function updateCar(req, res) {
     }
 }
 
-// Deletar
-async function deleteCar(req, res) {
+async function removeCar(req, res) {
     try {
         const result = await carRepository.deleteCar(req.params.id);
         if (!result) return res.status(404).json({ message: 'Carro não encontrado' });
@@ -53,4 +48,16 @@ async function deleteCar(req, res) {
     }
 }
 
-module.exports = { listCars, getCar, createCar, updateCar, deleteCar };
+// aliases para bater com as rotas existentes
+module.exports = {
+    fetchAllCars,
+    fetchCarById,
+    addNewCar,
+    modifyCar,
+    removeCar,
+    listCars: fetchAllCars,
+    getCar: fetchCarById,
+    createCar: addNewCar,
+    updateCar: modifyCar,
+    deleteCar: removeCar,
+};

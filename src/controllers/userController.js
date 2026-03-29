@@ -1,7 +1,6 @@
 const userRepository = require('../repositories/userRepository');
 
-// Listar
-async function listUsers(req, res) {
+async function fetchAllUsers(req, res) {
     try {
         const users = await userRepository.getAllUsers();
         res.json(users);
@@ -10,8 +9,7 @@ async function listUsers(req, res) {
     }
 }
 
-// Buscar por id
-async function getUser(req, res) {
+async function fetchUserById(req, res) {
     try {
         const user = await userRepository.getUserById(req.params.id);
         if (!user) return res.status(404).json({ message: 'Usuário não encontrado' });
@@ -21,8 +19,7 @@ async function getUser(req, res) {
     }
 }
 
-// Criar
-async function createUser(req, res) {
+async function addNewUser(req, res) {
     try {
         const user = await userRepository.createUser(req.body);
         res.status(201).json(user);
@@ -31,8 +28,7 @@ async function createUser(req, res) {
     }
 }
 
-// Atualizar
-async function updateUser(req, res) {
+async function modifyUser(req, res) {
     try {
         const user = await userRepository.updateUser(req.params.id, req.body);
         if (!user) return res.status(404).json({ message: 'Usuário não encontrado' });
@@ -42,8 +38,7 @@ async function updateUser(req, res) {
     }
 }
 
-// Deletar
-async function deleteUser(req, res) {
+async function removeUser(req, res) {
     try {
         const result = await userRepository.deleteUser(req.params.id);
         if (!result) return res.status(404).json({ message: 'Usuário não encontrado' });
@@ -53,4 +48,15 @@ async function deleteUser(req, res) {
     }
 }
 
-module.exports = { listUsers, getUser, createUser, updateUser, deleteUser };
+module.exports = {
+    fetchAllUsers,
+    fetchUserById,
+    addNewUser,
+    modifyUser,
+    removeUser,
+    listUsers: fetchAllUsers,
+    getUser: fetchUserById,
+    createUser: addNewUser,
+    updateUser: modifyUser,
+    deleteUser: removeUser,
+};

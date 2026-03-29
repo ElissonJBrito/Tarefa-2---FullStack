@@ -1,7 +1,7 @@
 const app = require('./src/app');
-const connectmongo = require("./src/config/mongo");
+const connectmongo = require('./src/config/mongo');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 async function startServer() {
     await connectmongo();
@@ -11,4 +11,7 @@ async function startServer() {
     });
 }
 
-startServer()
+startServer().catch((error) => {
+    console.error('Falha ao iniciar o servidor:', error.message);
+    process.exit(1);
+});
